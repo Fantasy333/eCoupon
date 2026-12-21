@@ -213,6 +213,11 @@
       .row{ grid-template-columns: 170px 1fr; }
       .span2{ grid-column: span 2; }
     }
+    .specifiedPlans { margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); color:var(--muted); font-size:13px; line-height:1.7; overflow-wrap:break-word; }
+    .specifiedPlans[hidden] { display:none; }
+    .specifiedPlans strong { color:var(--aia); font-weight:800; }
+    .specifiedPlans ul { margin:6px 0 0; padding-left:20px; }
+    .specifiedPlans li { margin:2px 0; }
   </style>
 </head>
 
@@ -269,6 +274,37 @@
         <button class="btn" id="calcBtn">计算</button>
 
         <div class="note" id="capNote"></div>
+        <div class="specifiedPlans" id="specifiedPlans" hidden>
+          <strong>指定保障计划适用产品：</strong>
+          <div>新基本计划或附加契约，包括「AIA Vitality健康程式」版本及明珠版本。</div>
+          <ul>
+            <li>「AIA 唯一挚保 — 癌症及严重传染病保障」系列</li>
+            <li>「AIA 唯一挚保 — 全面保障」系列</li>
+            <li>「AIA 自愿医保灵活计划」（只适用于香港）</li>
+            <li>「AIA 自愿医保标准计划」（只适用于香港）</li>
+            <li>「AIA 自愿医保尊耀计划」（只适用于香港）</li>
+            <li>「AIA 自愿医保睿选计划」（只适用于香港）</li>
+            <li>「智护癌症保」</li>
+            <li>「癌症全方位保障3」系列</li>
+            <li>「守康易危疾保」</li>
+            <li>「守康易定期寿险计划」</li>
+            <li>「全程守护健康保」（只适用于香港）</li>
+            <li>「进添」计划 — 癌症保障系列</li>
+            <li>「都市三保」医疗危疾保障计划系列</li>
+            <li>「自选人身意外保险3」</li>
+            <li>「尊耀」医疗计划系列（只适用于澳门）</li>
+            <li>「尊耀明珠」医疗计划</li>
+            <li>「银意保」</li>
+            <li>「简护危疾保」系列</li>
+            <li>「友心意」医疗保障计划2</li>
+            <li>特级「健康之宝」医疗保障计划2系列</li>
+            <li>「童年意家保」、「盛年意家保」、「丰年意家保」</li>
+            <li>「挚诚定期寿险计划」系列</li>
+            <li>「尊诚定期寿险计划」系列</li>
+            <li>「睿选明珠」医疗计划</li>
+            <li>「睿选」医疗计划（只适用于澳门）</li>
+          </ul>
+        </div>
         <div class="warn" id="warnBox" style="display:none;"></div>
       </div>
 
@@ -517,9 +553,18 @@
     setTimeout(hardFixX, 0);
   });
 
+  function syncSpecifiedPlans(){
+    $("specifiedPlans").hidden = $("planType").value !== "specified";
+  }
+  $("planType").addEventListener("change", syncSpecifiedPlans);
+  syncSpecifiedPlans();
+
   $("calcBtn").addEventListener("click", ()=>{
     const res = calc();
-    if(res) render(res);
+    if(res){
+      $("specifiedPlans").hidden = true;
+      render(res);
+    }
   });
 
   // ✅ 输入框聚焦时：居中 + 纠偏
